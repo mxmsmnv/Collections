@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.12 — 2026-12-03
+
+### Fixed
+
+- Uppercase dashboard group and card labels as UTF-8 before HTML escaping so
+  accented characters and punctuation render correctly (#9).
+
 ## 1.9.11 — 2026-11-13
 
 ### Fixed

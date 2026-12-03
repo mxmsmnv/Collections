@@ -37,7 +37,7 @@ $groups = $sorted;
 
 <?php foreach ($groups as $groupName => $cols): ?>
 <div class="dashboard-group">
-    <div class="dashboard-group-label"><?= strtoupper($wire->sanitizer->entities($groupName)) ?></div>
+    <div class="dashboard-group-label"><?= $wire->sanitizer->entities(mb_strtoupper((string) $groupName, 'UTF-8')) ?></div>
     <div class="dashboard-cards">
         <?php foreach ($cols as $col):
             $selector = $col->buildSelector();
@@ -47,7 +47,7 @@ $groups = $sorted;
             $count = $wire->pages->count($countSel);
         ?>
         <a href="<?= $collectionsUrl ?>?col=<?= $col->key ?>" class="dashboard-card">
-            <div class="dashboard-card-label"><?= strtoupper($wire->sanitizer->entities($col->label)) ?></div>
+            <div class="dashboard-card-label"><?= $wire->sanitizer->entities(mb_strtoupper($col->label, 'UTF-8')) ?></div>
             <div class="dashboard-card-count"><?= number_format($count) ?></div>
             <div class="dashboard-card-sub"><?= $t('Total') ?></div>
         </a>
